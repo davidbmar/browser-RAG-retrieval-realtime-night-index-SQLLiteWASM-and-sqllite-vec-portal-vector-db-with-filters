@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcript Vector Search</title>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Transcript Vector Search</h1>
+      <p class="subtitle">SQLite WASM + sqlite-vec &middot; in-browser RAG retrieval</p>
+      <div id="status" class="status loading">Initializing&hellip;</div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-bar">
+        <input type="text" id="query" placeholder="Search transcripts…" autocomplete="off" />
+        <button id="search-btn" disabled>Search</button>
+      </div>
+
+      <div class="filters">
+        <div class="fg">
+          <label for="filter-doc">Document</label>
+          <select id="filter-doc"><option value="">All</option></select>
+        </div>
+        <div class="fg">
+          <label for="filter-speaker">Speaker</label>
+          <select id="filter-speaker"><option value="">All</option></select>
+        </div>
+        <div class="fg">
+          <label for="filter-time">Time window</label>
+          <select id="filter-time">
+            <option value="">All time</option>
+            <option value="600">Last 10 min</option>
+            <option value="1800">Last 30 min</option>
+            <option value="3600">Last 1 hr</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="top-k">Top K</label>
+          <select id="top-k">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results-section">
+      <p class="empty">Enter a query to search transcripts.</p>
+    </section>
+
+    <footer>
+      <p id="db-info"></p>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Wrapper — delegates to the Node indexer.
+# Usage:  ./build_db --input ./data --out ./web-app/public/data/transcripts.db
+set -euo pipefail
+cd "$(dirname "$0")/indexer"
+npx tsx src/build_db.ts "$@"
